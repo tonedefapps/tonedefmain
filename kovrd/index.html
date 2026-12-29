@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kovrd | ToneDef Apps</title>
+    <meta name="description" content="Kovrd listens for scam patterns during phone calls and warns your parent the moment one starts, and tells you too. Nothing is recorded. An Android app from ToneDef Apps.">
+    <meta property="og:title" content="Kovrd | ToneDef Apps">
+    <meta property="og:description" content="Scam protection for the people you love. Kovrd warns them mid-call, and tells you too. Nothing is recorded.">
+    <meta property="og:image" content="https://tonedefapps.com/kovrd/assets/og.jpg">
+    <meta property="og:url" content="https://tonedefapps.com/kovrd/">
+    <link rel="icon" href="/kovrd/assets/icon.svg" type="image/svg+xml">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YDHJ7S4VDM"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-YDHJ7S4VDM');
+    </script>
+    <style>
+        /* Harbor, the colors of kovrd 0.10.0 */
+        :root { --bg: #FFFDF8; --surface: #F6F2EA; --line: #D9D2C3; --ink: #1B2433; --slate: #4A5568; --navy: #1F4E79; --navy-dark: #163A5C; --tint: #E4ECF4; --night: #101826; --coral: #F17950; --peri: #9191F6; --gum: #a48661; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: var(--bg); color: var(--ink); font: 18px/1.65 Jost, system-ui, sans-serif; }
+        a { color: inherit; }
+        a:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+        h1, h2, h3 { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; line-height: 1.08; text-wrap: balance; }
+        p, li, dd { text-wrap: pretty; }
+        nav, footer { background: #111; padding: 14px clamp(20px, 5vw, 40px); display: flex; gap: 10px 26px; flex-wrap: wrap; align-items: center; justify-content: space-between; font-size: 15px; }
+        nav a, footer a { color: var(--gum); text-decoration: none; padding: 8px 0; }
+        nav a:hover, footer a:hover { color: #fff; }
+        footer { justify-content: center; padding-block: 32px; }
+        .checker { height: 28px; background: repeating-conic-gradient(var(--gum) 0% 25%, #111 0% 50%) 0 0 / 28px 28px; }
+        .wrap { max-width: 1080px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px); }
+        .hero { background: var(--navy); color: #fff; overflow: hidden; }
+        .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 40px; align-items: center; padding-top: 64px; }
+        .rings { width: 96px; height: auto; margin-bottom: 18px; }
+        h1 { font-size: clamp(60px, 10vw, 112px); line-height: .95; }
+        .hero p { font-size: 21px; margin: 20px 0 28px; max-width: 26em; color: #E4ECF4; }
+        .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+        .btn { display: inline-block; border-radius: 99px; padding: 14px 26px; font-weight: 600; text-decoration: none; }
+        .btn-solid { background: #fff; color: var(--navy-dark); }
+        .btn-solid:hover { background: var(--tint); }
+        .btn-line { border: 2px solid #ffffff99; color: #fff; }
+        .btn-line:hover { border-color: #fff; }
+        .hero .copy { padding-bottom: 64px; }
+        .shot { display: block; width: 100%; height: auto; border-radius: 26px; border: 7px solid #111; background: #111; }
+        .hero .shot { max-width: 320px; margin: 0 auto -90px; }
+        section.b { padding: 80px 0; }
+        h2 { font-size: clamp(34px, 5vw, 50px); margin-bottom: 26px; color: var(--navy-dark); }
+        .lede { font-size: 20px; max-width: 40em; color: var(--slate); margin-bottom: 36px; }
+        dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 28px 40px; }
+        dt { font: 400 26px 'DM Serif Display', Georgia, serif; color: var(--navy); margin-bottom: 4px; }
+        dd { color: var(--slate); }
+        .shots { background: var(--surface); border-block: 1px solid var(--line); }
+        .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 3vw, 30px); }
+        figcaption { margin-top: 12px; font-weight: 500; font-size: 16px; text-align: center; color: var(--slate); }
+        .privacy { background: var(--night); color: #fff; }
+        .privacy h2 { color: #fff; }
+        .privacy dt { color: var(--peri); }
+        .privacy dd, .privacy .lede { color: #C9D2DE; }
+        .beta { text-align: center; }
+        .beta .lede { margin-inline: auto; }
+        .beta .btn-solid { background: var(--navy); color: #fff; }
+        .beta .btn-solid:hover { background: var(--navy-dark); }
+        .small { font-size: 15px; color: var(--slate); margin-top: 18px; }
+        @media (max-width: 760px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; } .hero .copy { padding-bottom: 36px; } .hero .shot { max-width: 240px; } .row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    </style>
+</head>
+<body>
+<nav><a href="/">&larr; ToneDef Apps</a><a href="https://kovrd.app" target="_blank" rel="noopener">kovrd.app</a></nav>
+
+<header class="hero"><div class="wrap">
+    <div class="copy">
+        <svg class="rings" viewBox="0 0 300 200" role="img" aria-label="Kovrd's two interlocked rings">
+            <g fill="none" stroke-width="18"><circle cx="100" cy="100" r="72" stroke="#F17950"/><circle cx="200" cy="100" r="72" stroke="#9191F6"/><path d="M100,28a72,72 0 0 1 72,72" stroke="#F17950"/></g>
+        </svg>
+        <h1>Kovrd</h1>
+        <p>Scam calls go after the people we love most. Kovrd listens for the warning signs while the call is happening, warns them right away, and lets you know too.</p>
+        <div class="ctas">
+            <a href="/beta/kovrd/" class="btn btn-solid">Join the Android beta</a>
+            <a href="#how" class="btn btn-line">How it works</a>
+        </div>
+    </div>
+    <img class="shot" src="/kovrd/assets/splash.webp" width="720" height="1554" alt="Kovrd's splash screen: coral and periwinkle rings above the word kovrd on navy, with the line Safe by default.">
+</div></header>
+
+<section class="b how" id="how"><div class="wrap">
+    <h2>Two phones, one promise</h2>
+    <p class="lede">Kovrd pairs the phone of someone who needs a little extra help (the Protected) with the phone of someone who looks out for them (the Protector).</p>
+    <dl>
+        <div><dt>It listens on every call</dt><dd>During a call, Kovrd reads the captions Android's Live Caption puts on screen and checks the words for the patterns scammers use: the grandchild in trouble, the fake bank or government agency, tech support, prizes and romance, demands for payment and "don't tell anyone."</dd></div>
+        <div><dt>It warns them mid-call</dt><dd>A gentle nudge when something sounds off, and a clear full-screen warning when it looks like a scam. It warns about faked caller ID while the phone is still ringing, too.</dd></div>
+        <div><dt>It tells the Protector</dt><dd>When a call looks like a scam, the Protector gets an alert right away with the caller's number and the kind of scam, so they can check in.</dd></div>
+        <div><dt>It checks itself every day</dt><dd>Daily health checks make sure protection is still on. If a setting gets switched off, the Protector hears about it.</dd></div>
+        <div><dt>One Protector, several phones</dt><dd>Look after both parents, or a parent and a grandparent, from one app.</dd></div>
+        <div><dt>Made to be easy to read</dt><dd>Calmer colors, larger text and one step per screen. Every step has a way forward, and nothing leaves you stuck.</dd></div>
+    </dl>
+</div></section>
+
+<section class="b shots"><div class="wrap">
+    <h2>Setting it up</h2>
+    <div class="row">
+        <figure><img class="shot" src="/kovrd/assets/who.webp" width="720" height="1554" loading="lazy" alt="Setup screen asking Who is this phone for?, with cards for The Protected and The Protector."><figcaption>Pick a role</figcaption></figure>
+        <figure><img class="shot" src="/kovrd/assets/promise.webp" width="720" height="1554" loading="lazy" alt="The kovrd promise: we can't read it, we listen but don't record, uninstall and everything vanishes."><figcaption>The Kovrd promise</figcaption></figure>
+        <figure><img class="shot" src="/kovrd/assets/callfilter.webp" width="720" height="1554" loading="lazy" alt="Setup screen explaining how to turn on Live Caption for calls."><figcaption>Captions for calls</figcaption></figure>
+        <figure><img class="shot" src="/kovrd/assets/ear.webp" width="720" height="1554" loading="lazy" alt="Setup screen explaining exactly what Kovrd reads during calls and what it sends to the Protector."><figcaption>What it reads, in plain words</figcaption></figure>
+    </div>
+</div></section>
+
+<section class="b privacy"><div class="wrap">
+    <h2>Private by design</h2>
+    <p class="lede">Kovrd was built so that nobody, including us, ever hears the call.</p>
+    <dl>
+        <div><dt>Nothing is recorded</dt><dd>Kovrd never records audio. It reads captions only while a call is live and drops them the moment the call ends.</dd></div>
+        <div><dt>It's checked on the phone</dt><dd>The words are checked on the phone itself. They're never stored, uploaded or sent anywhere.</dd></div>
+        <div><dt>Only what the Protector needs</dt><dd>A scam alert carries the caller's number and the kind of scam. It never includes what was said.</dd></div>
+    </dl>
+</div></section>
+
+<section class="b beta"><div class="wrap">
+    <h2>Help us make it bulletproof</h2>
+    <p class="lede">Kovrd is in closed testing on Android. Join the beta and we'll send you an invite.</p>
+    <a href="/beta/kovrd/" class="btn btn-solid">Join the Android beta</a>
+    <p class="small">Android 10 or later. Live Caption is needed for the listening features; without it, Kovrd still warns about faked numbers. Coming to iOS later.</p>
+</div></section>
+
+<div class="checker"></div>
+<footer><a href="/">&larr; Back to ToneDef Apps</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://kovrd.app" target="_blank" rel="noopener">kovrd.app</a></footer>
+</body>
+</html>
