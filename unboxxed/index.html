@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unboxxed: A Vibe | ToneDef Apps</title>
+    <meta name="description" content="A little game about unboxing new things and what happens to them next. Peel the film, fight the sticker, smooth the bubbles, ship it back. An Android game from ToneDef Apps.">
+    <meta property="og:title" content="Unboxxed: A Vibe | ToneDef Apps">
+    <meta property="og:description" content="Peel the film. Fight the sticker. Smooth the bubbles. Ship it back. Repeat.">
+    <meta property="og:image" content="https://tonedefapps.com/unboxxed/assets/og.jpg">
+    <meta property="og:url" content="https://tonedefapps.com/unboxxed/">
+    <link rel="icon" href="/unboxxed/assets/icon-192.png">
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- No analytics on the Unboxxed pages: kids are part of this game's audience. -->
+    <style>
+        :root { --teal: #0f5f6d; --deep: #0b3d48; --sun: #ffd23c; --rust: #a43c45; --plum: #4a2438; --cream: #fff4dc; --ink: #122022; --gum: #B39675; --box: #d79a57; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: var(--deep); color: #fff; font: 17px/1.6 Rubik, system-ui, sans-serif; }
+        a { color: inherit; }
+        a:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+        h1, h2, h3 { font-family: 'Lilita One', Rubik, sans-serif; font-weight: 400; line-height: 1.05; text-wrap: balance; }
+        p, li { text-wrap: pretty; }
+        nav, footer { background: #111; padding: 14px clamp(20px, 5vw, 40px); display: flex; gap: 10px 26px; flex-wrap: wrap; align-items: center; justify-content: space-between; font-size: 15px; }
+        nav a, footer a { color: var(--gum); text-decoration: none; padding: 8px 0; }
+        nav a:hover, footer a:hover { color: var(--sun); }
+        footer { justify-content: center; padding-block: 32px; }
+        .checker { height: 28px; background: repeating-conic-gradient(var(--sun) 0% 25%, #111 0% 50%) 0 0 / 28px 28px; }
+        .wrap { max-width: 1080px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px); }
+        .hero { background: linear-gradient(#1d9bb3, #58c4d3 55%, #8be3ee); overflow: hidden; }
+        .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 40px; align-items: center; padding-top: 56px; }
+        h1 { font-size: clamp(64px, 11vw, 124px); line-height: .9; text-shadow: 0 4px 0 #12202255; }
+        h1 small { display: block; font-size: .32em; color: var(--sun); margin-top: 14px; text-shadow: 0 3px 0 #12202288; }
+        .hero p { font-size: 20px; font-weight: 500; margin: 22px 0; max-width: 24em; text-shadow: 0 1px 6px #0b3d4899; }
+        .tag { display: inline-block; background: var(--ink); border-radius: 99px; padding: 13px 24px; font-weight: 700; }
+        .hero .copy { padding-bottom: 56px; }
+        .shot { display: block; width: 100%; height: auto; border-radius: 26px; border: 7px solid #111; background: #111; }
+        .hero .shot { max-width: 320px; margin: 0 auto -90px; }
+        section.b { padding: 72px 0; }
+        h2 { font-size: clamp(34px, 5vw, 52px); margin-bottom: 26px; }
+        .steps { background: var(--rust); }
+        .steps dl { grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); }
+        dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px 36px; }
+        dt { font: 400 25px 'Lilita One', Rubik, sans-serif; color: var(--sun); }
+        .shots { background: var(--plum); }
+        .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 3vw, 34px); max-width: 860px; margin: 0 auto; }
+        figcaption { margin-top: 10px; font-weight: 500; font-size: 15px; text-align: center; }
+        .box { background: var(--box); color: var(--ink); }
+        .box ul { list-style: none; display: grid; gap: 14px; max-width: 40em; }
+        .box li { background: #fff6dc; border: 2px dashed #8d5a26; border-radius: 10px; padding: 14px 18px; }
+        .box li b { display: block; font: 400 22px 'Lilita One', Rubik, sans-serif; color: var(--rust); }
+        .facts { background: var(--cream); color: var(--ink); }
+        .facts dt { color: var(--rust); }
+        .facts p { margin-top: 30px; }
+        @media (max-width: 700px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; } .hero .copy { padding-bottom: 34px; } .hero .shot { max-width: 240px; } .row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    </style>
+</head>
+<body>
+<nav><a href="/">&larr; ToneDef Apps</a><a href="/unboxxed/privacy/">Privacy</a></nav>
+<header class="hero"><div class="wrap">
+    <div class="copy">
+        <h1>Unboxxed<small>A Vibe</small></h1>
+        <p>A little game about unboxing new things and what happens to them next. Peel off the film in one long, perfect pull. Then meet the sticker that has no business being there.</p>
+        <span class="tag">Coming to Google Play</span>
+    </div>
+    <img class="shot" src="assets/peel.webp" width="720" height="1280" alt="The game: a thumb peeling the clear film off a new phone screen">
+</div></header>
+<div class="checker"></div>
+<section class="b steps"><div class="wrap">
+    <h2>Four steps. Something always happens.</h2>
+    <dl>
+        <div><dt>Peel it</dt><dd>The good part. One slow pull, corner to corner. You cannot mess it up.</dd></div>
+        <div><dt>Pick it</dt><dd>Go slowly or the sticker tears. Then it leaves fuzz. Then goo. You get a fingernail, a hair dryer, goo juice and a cloth.</dd></div>
+        <div><dt>Smooth it</dt><dd>Clean the glass, line up the screen protector and push out the bubbles. They slip, split and creep back in.</dd></div>
+        <div><dt>Tape it</dt><dd>Find the end of the tape, pull it without splitting it, close the box and send it back.</dd></div>
+    </dl>
+</div></section>
+<section class="b shots"><div class="wrap">
+    <h2>Open it, ruin it, ship it back</h2>
+    <p style="max-width:42em;margin:-8px 0 30px">Each box is a phone, a TV or something tougher, fresh from the store with the stickers to prove it. You get it ready. It does not last.</p>
+    <div class="row">
+        <figure><img class="shot" loading="lazy" src="assets/sticker.webp" width="720" height="1280" alt="A fingernail peeling a green sticker off the back of a TV, with three more stickers waiting"><figcaption>Every sticker, one corner at a time</figcaption></figure>
+        <figure><img class="shot" loading="lazy" src="assets/bubbles.webp" width="720" height="1280" alt="A credit card pushing air bubbles out from under a screen protector"><figcaption>The bubbles fight back</figcaption></figure>
+        <figure><img class="shot" loading="lazy" src="assets/story.webp" width="720" height="1280" alt="A cartoon phone sinking in a pool, captioned: ok so resistant isn't proof"><figcaption>Then something happens</figcaption></figure>
+        <figure><img class="shot" loading="lazy" src="assets/tv.webp" width="720" height="1280" alt="A cartoon TV with a cracked screen and a game controller stuck in it, captioned: the wrist strap was RIGHT THERE"><figcaption>Game night, briefly</figcaption></figure>
+        <figure><img class="shot" loading="lazy" src="assets/tape.webp" width="720" height="1280" alt="A thumb pulling packing tape off the roll, with a meter that says steady"><figcaption>Find the end of the tape</figcaption></figure>
+        <figure><img class="shot" loading="lazy" src="assets/slip.webp" width="720" height="1280" alt="A packing slip stamped You have been unboxxed, listing how it went"><figcaption>The box knows too much</figcaption></figure>
+    </div>
+</div></section>
+<section class="b box"><div class="wrap">
+    <h2>Also in the box</h2>
+    <ul>
+        <li><b>Four boxes</b>Each one ends with its own short cartoon of what went wrong.</li>
+        <li><b>The full Smooth It Out game</b>Our bubble game lives in here now: 12 phones, a 90 second rush and an Endless mode.</li>
+        <li><b>A packing slip that knows too much about you</b>We made all of it up. The game never looks at anything on your phone.</li>
+    </ul>
+</div></section>
+<div class="checker"></div>
+<section class="b facts" id="requirements"><div class="wrap">
+    <h2>What you need, and what parents should know</h2>
+    <dl>
+        <div><dt>Phone</dt><dd>Android 8.0 or newer. Plays offline, with no account.</dd></div>
+        <div><dt>Price</dt><dd>Free while it is in testing on Google Play.</dd></div>
+        <div><dt>Ages</dt><dd>Made for ages 9 and up. The only thing that gets hurt is the gadget, in cartoon form. No chat and no strangers.</dd></div>
+        <div><dt>Ads and data</dt><dd>No ads, no tracking, and nothing collected by the game. <a href="/unboxxed/privacy/">Privacy policy</a>.</dd></div>
+        <div><dt>Permissions</dt><dd>Vibration, for the feel of a good peel. That is all.</dd></div>
+        <div><dt>Links</dt><dd>One, to the privacy policy. It opens in your phone's browser.</dd></div>
+    </dl>
+    <p>Questions? <a href="mailto:support@tonedefapps.com">support@tonedefapps.com</a></p>
+</div></section>
+<footer><a href="/">ToneDef Apps</a><a href="/unboxxed/privacy/">Privacy policy</a></footer>
+</body>
+</html>
