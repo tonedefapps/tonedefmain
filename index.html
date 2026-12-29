@@ -6,7 +6,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ToneDef Apps | Offbeat Tech. Stay Loud.</title>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Lilita+One&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-YDHJ7S4VDM"></script>
     <script>
@@ -219,13 +219,6 @@
         .card-rule { width: 28px; height: 4px; background: var(--gum); margin-bottom: 20px; }
         .app-card h3 { font-size: 1.5rem; margin-bottom: 10px; }
         .app-card h3 a:hover { color: var(--gum); }
-        /* CLRD card: app's own brand (Wiped log icon, Pull tab colors, Lilita One) */
-        .app-card-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-        .app-card-brand img { width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0; }
-        .app-card-brand h3 { margin-bottom: 0; }
-        .app-card.clrd .card-rule { background: #F8D040; }
-        .app-card.clrd p { text-wrap: pretty; }
-        .app-card.clrd h3 { font-family: 'Lilita One', var(--font-head); font-size: 1.9rem; line-height: 1; color: #F8D040; text-transform: none; }
         .app-card p { font-size: 0.85rem; color: var(--gray); margin-bottom: 28px; line-height: 1.7; min-height: 48px; }
         .platform-bar { display: flex; flex-direction: column; gap: 8px; }
         .cta {
@@ -379,12 +372,9 @@
                 <a href="/beta/btw" class="cta cta-solid">Join Android Beta</a>
             </div>
         </div>
-        <div class="app-card clrd">
+        <div class="app-card">
             <div class="card-rule"></div>
-            <div class="app-card-brand">
-                <img src="/clrd/assets/icon.svg" alt="CLRD app icon">
-                <h3><a href="/clrd/">CLRD</a></h3>
-            </div>
+            <h3><a href="/clrd/">CLRD</a></h3>
             <p>Your call log, wiped clean. One tap clears the calls your phone already flagged as spam. No blocker, no cloud. Coming soon to Google Play.</p>
             <div class="platform-bar">
                 <a href="/clrd/" class="cta cta-solid">Preview the App</a>
