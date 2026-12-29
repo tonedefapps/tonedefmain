@@ -5,9 +5,16 @@
     <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CLRD — Silence the Spam.</title>
-    <meta name="description" content="One tap clears spam-flagged calls from your history. No blocker, no cloud — just clean.">
-    <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <title>CLRD | Your call log, wiped clean.</title>
+    <meta name="description" content="CLRD finds the calls your phone already flagged as spam and clears them from your call history in one tap. No blocker, no cloud, no account. Coming soon to Google Play.">
+    <meta property="og:title" content="CLRD | Your call log, wiped clean.">
+    <meta property="og:description" content="One tap clears spam-flagged calls from your call history. No blocker, no cloud, no account. Coming soon to Google Play.">
+    <meta property="og:image" content="https://tonedefapps.com/clrd/assets/og.png">
+    <meta property="og:url" content="https://tonedefapps.com/clrd/">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="/clrd/assets/icon.svg">
+    <link rel="apple-touch-icon" href="/clrd/assets/icon-512.png">
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-YDHJ7S4VDM"></script>
     <script>
@@ -18,13 +25,23 @@
     </script>
     <style>
         :root {
-            --blue: #14307a;
-            --blue-deep: #0b1e52;
-            --yellow: #f8d040;
+            /* CLRD brand: Wiped log icon, Pull tab colors, Lilita One */
+            --blue: #002D72;
+            --blue-deep: #001E4D;
+            --yellow: #F8D040;
+            --yellow-shadow: #C9A020;
+            --red: #CC2200;
             --black: #111111;
             --white: #ffffff;
             --gray: #cccccc;
             --gum: #B39675;
+            /* in-app dark theme */
+            --app-bg: #0E0F14;
+            --app-surface: #181921;
+            --app-border: #252636;
+            --app-text: #DDDDE8;
+            --app-muted: #636372;
+            --font-brand: 'Lilita One', 'Space Mono', sans-serif;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,7 +65,7 @@
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
         }
 
-        h1, h2, h3 { margin: 0; }
+        h1, h2, h3 { margin: 0; font-weight: 400; }
         a { text-decoration: none; color: inherit; transition: 0.2s; }
 
         /* NAV */
@@ -68,23 +85,35 @@
         }
         .nav-back:hover { color: var(--yellow); }
         .nav-logo {
-            font-family: 'Zilla Slab', serif;
-            font-size: 1.6rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-brand);
+            font-size: 1.7rem;
+            line-height: 1;
             color: var(--yellow);
-            position: relative;
-            display: inline-block;
         }
+        .nav-logo img { width: 34px; height: 34px; border-radius: 8px; }
         .nav-spacer { width: 120px; }
 
         /* HERO */
         .hero {
             background: var(--blue);
-            padding: 70px 40px 90px;
+            padding: 64px 40px 90px;
             text-align: center;
             color: var(--white);
         }
+        .hero-icon {
+            width: 112px;
+            height: 112px;
+            border-radius: 26px;
+            box-shadow: 0 18px 40px rgba(0,0,0,0.35), 0 0 0 2px rgba(248,208,64,0.25);
+            margin-bottom: 26px;
+        }
         .hero-badge {
-            display: inline-block;
+            display: block;
+            width: fit-content;
+            margin: 0 auto 26px;
             background: var(--yellow);
             color: var(--black);
             font-size: 0.65rem;
@@ -92,20 +121,26 @@
             text-transform: uppercase;
             letter-spacing: 2px;
             padding: 6px 16px;
-            margin-bottom: 28px;
         }
         .hero h1 {
-            font-family: 'Zilla Slab', serif;
+            font-family: var(--font-brand);
             font-size: clamp(3.5rem, 10vw, 8rem);
             text-transform: uppercase;
-            line-height: 0.9;
+            line-height: 0.92;
+            color: var(--yellow);
             margin-bottom: 24px;
         }
-        .hero p {
+        .hero-tagline {
+            font-family: var(--font-brand);
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            color: var(--white);
+            margin-bottom: 18px;
+        }
+        .hero p.hero-copy {
             font-size: 0.85rem;
-            color: rgba(255,255,255,0.7);
+            color: rgba(255,255,255,0.75);
             letter-spacing: 1px;
-            max-width: 460px;
+            max-width: 500px;
             margin: 0 auto 40px;
             line-height: 1.9;
         }
@@ -120,8 +155,16 @@
             letter-spacing: 2px;
             padding: 14px 36px;
             border: 2px solid var(--yellow);
+            box-shadow: 0 4px 0 var(--yellow-shadow);
         }
         .hero-cta:hover { background: transparent; color: var(--yellow); }
+        .hero-note {
+            margin-top: 22px;
+            font-size: 0.68rem;
+            color: rgba(255,255,255,0.5);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
 
         /* CHECKERS */
         .checker {
@@ -147,7 +190,7 @@
             margin-bottom: 10px;
         }
         .preview h2 {
-            font-family: 'Zilla Slab', serif;
+            font-family: var(--font-brand);
             font-size: clamp(2rem, 5vw, 3.5rem);
             text-transform: uppercase;
             text-align: center;
@@ -172,12 +215,15 @@
             box-shadow: 0 28px 64px rgba(0,0,0,0.35), 0 0 0 2px #2e2e2e;
         }
         .phone-screen {
-            background: var(--black);
+            background: var(--app-bg);
             border-radius: 26px;
             overflow: hidden;
+            height: 456px;
+            display: flex;
+            flex-direction: column;
         }
         .phone-notch {
-            background: #1c1c1c;
+            background: var(--app-bg);
             height: 22px;
             display: flex;
             justify-content: center;
@@ -186,161 +232,167 @@
         .phone-notch-pill {
             width: 64px;
             height: 9px;
-            background: #333;
+            background: #26272e;
             border-radius: 5px;
         }
 
-        .app-bar {
-            background: var(--blue);
-            padding: 10px 14px;
+        /* APP: MAIN SCREEN */
+        .app-head {
             display: flex;
-            align-items: center;
+            align-items: baseline;
             justify-content: space-between;
+            padding: 8px 12px 10px;
         }
-        .app-bar-logo {
-            font-family: 'Zilla Slab', serif;
-            font-size: 21px;
+        .app-logo {
+            font-family: var(--font-brand);
+            font-size: 26px;
             color: var(--yellow);
-            position: relative;
-            display: inline-block;
             line-height: 1;
         }
-        .app-bar-dots {
+        .app-tabs {
             display: flex;
-            flex-direction: column;
-            gap: 3px;
-            opacity: 0.5;
+            gap: 9px;
+            font-size: 6.5px;
+            letter-spacing: 1px;
+            color: var(--app-muted);
+            text-transform: uppercase;
+            font-weight: bold;
         }
-        .app-bar-dots span {
-            display: block;
-            width: 3px;
-            height: 3px;
-            background: var(--white);
-            border-radius: 50%;
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            padding: 0 10px 8px;
         }
-
-        .stats-strip {
-            background: var(--blue-deep);
-            padding: 8px 14px;
-            display: flex;
-            justify-content: space-between;
+        .stat {
+            text-align: center;
+            background: var(--app-surface);
+            border: 1px solid var(--app-border);
+            border-radius: 8px;
+            padding: 6px 2px;
         }
-        .stat { text-align: center; }
         .stat-val {
-            font-family: 'Zilla Slab', serif;
-            font-size: 15px;
+            font-size: 14px;
             color: var(--yellow);
+            line-height: 1.1;
         }
         .stat-label {
-            font-size: 7.5px;
-            color: rgba(255,255,255,0.45);
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
+            font-size: 6.5px;
+            color: var(--app-muted);
         }
-
-        .spam-list { padding: 2px 0; }
-        .spam-item {
+        .chips {
             display: flex;
-            align-items: center;
-            padding: 7px 14px;
-            gap: 10px;
-            border-bottom: 1px solid #1e1e1e;
-        }
-        .spam-item.unchecked .spam-check {
-            background: #2a2a2a;
-            color: #555;
-        }
-        .spam-check {
-            width: 15px;
-            height: 15px;
-            background: var(--yellow);
-            border-radius: 3px;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 9px;
-            color: var(--black);
-            font-weight: bold;
-        }
-        .spam-info { flex: 1; min-width: 0; }
-        .spam-name {
-            font-size: 10px;
-            color: var(--white);
-            font-weight: bold;
-            white-space: nowrap;
+            gap: 4px;
+            padding: 0 10px 8px;
             overflow: hidden;
-            text-overflow: ellipsis;
         }
-        .spam-item.unchecked .spam-name { color: rgba(255,255,255,0.35); }
-        .spam-meta {
-            font-size: 7.5px;
-            color: rgba(255,255,255,0.35);
-        }
-        .spam-badge {
-            font-size: 7px;
-            background: rgba(245,197,24,0.12);
-            color: var(--yellow);
-            padding: 2px 5px;
-            border-radius: 2px;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-            white-space: nowrap;
-        }
-        .spam-item.unchecked .spam-badge {
-            background: rgba(255,255,255,0.05);
-            color: rgba(255,255,255,0.25);
-        }
-
-        .bottom-bar {
-            padding: 10px 14px 14px;
-            background: #0d0d0d;
-        }
-        .clear-btn {
+        .chip {
             background: var(--yellow);
             color: var(--black);
-            font-family: 'Zilla Slab', serif;
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            padding: 10px;
-            text-align: center;
-            width: 100%;
+            font-size: 7px;
+            font-weight: bold;
+            border-radius: 10px;
+            padding: 4px 7px;
+            white-space: nowrap;
         }
-        .auto-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 9px 0 0;
-        }
-        .auto-label {
-            font-size: 8.5px;
-            color: rgba(255,255,255,0.4);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .toggle {
-            width: 30px;
-            height: 16px;
-            background: var(--yellow);
+        .auto-card {
+            margin: 0 10px 8px;
+            background: var(--app-surface);
+            border: 1px solid var(--app-border);
             border-radius: 8px;
+            padding: 7px 9px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .auto-title { font-size: 7.5px; color: var(--yellow); font-weight: bold; }
+        .auto-sub { font-size: 5.5px; color: var(--app-muted); margin-top: 2px; }
+        .toggle {
+            width: 24px;
+            height: 13px;
+            background: #2c2d38;
+            border-radius: 7px;
             position: relative;
+            flex-shrink: 0;
         }
         .toggle::after {
             content: '';
             position: absolute;
-            width: 11px;
-            height: 11px;
-            background: var(--black);
+            width: 9px;
+            height: 9px;
+            background: #5a5b66;
             border-radius: 50%;
-            top: 2.5px;
-            left: 16px;
+            top: 2px;
+            left: 2px;
+        }
+        .call-list { background: var(--app-surface); flex: 1; }
+        .call-item {
+            display: flex;
+            align-items: center;
+            padding: 7px 10px;
+            gap: 8px;
+        }
+        .call-icon {
+            width: 18px;
+            height: 18px;
+            background: #26272f;
+            border-radius: 5px;
+            flex-shrink: 0;
+            position: relative;
+        }
+        .call-icon::after {
+            content: '';
+            position: absolute;
+            left: 6px; top: 5px;
+            width: 6px; height: 8px;
+            border-left: 2px solid #4a4b55;
+            border-bottom: 2px solid #4a4b55;
+            border-radius: 0 0 0 4px;
+        }
+        .call-info { flex: 1; min-width: 0; }
+        .call-num {
+            font-size: 9px;
+            color: var(--app-text);
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .call-meta { font-size: 6.5px; color: var(--app-muted); }
+        .call-check {
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: var(--yellow);
+            color: var(--black);
+            font-size: 7px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .call-item.kept .call-check { background: transparent; border: 1.5px solid #3a3b46; color: transparent; }
+        .call-item.kept .call-num { color: var(--app-muted); }
+        .nuke-bar { padding: 8px 10px 12px; background: var(--app-bg); }
+        .nuke-btn {
+            background: var(--yellow);
+            color: var(--black);
+            font-family: var(--font-brand);
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-align: center;
+            padding: 7px;
+            border-radius: 9px;
+            box-shadow: 0 3px 0 var(--yellow-shadow);
         }
 
-        /* CLEARED SCREEN */
+        /* APP: CLEARED SCREEN */
         .cleared-body {
-            padding: 28px 14px 20px;
+            flex: 1;
+            padding: 0 18px 24px;
             text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
         .cleared-circle {
             width: 52px;
@@ -350,46 +402,38 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 14px;
+            margin: 0 auto 16px;
             font-size: 24px;
             font-weight: bold;
             color: var(--black);
-            font-family: 'Zilla Slab', serif;
-        }
-        .cleared-title {
-            font-family: 'Zilla Slab', serif;
-            font-size: 32px;
-            color: var(--yellow);
-            text-transform: uppercase;
-            margin-bottom: 6px;
-        }
-        .cleared-sub {
-            font-size: 8.5px;
-            color: rgba(255,255,255,0.4);
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-bottom: 24px;
         }
         .cleared-big {
-            font-family: 'Zilla Slab', serif;
-            font-size: 48px;
-            color: var(--white);
+            font-family: var(--font-brand);
+            font-size: 52px;
+            color: var(--yellow);
             line-height: 1;
+            margin-bottom: 4px;
         }
-        .cleared-big-label {
-            font-size: 8px;
-            color: rgba(255,255,255,0.35);
-            text-transform: uppercase;
-            letter-spacing: 1px;
+        .cleared-label {
+            font-size: 11px;
+            color: var(--yellow);
+            margin-bottom: 4px;
+        }
+        .cleared-sub {
+            font-size: 7.5px;
+            color: var(--app-muted);
             margin-bottom: 22px;
         }
-        .view-link {
-            font-size: 9px;
-            color: rgba(255,255,255,0.35);
-            text-transform: uppercase;
+        .undo-btn, .done-btn {
+            font-size: 8.5px;
+            font-weight: bold;
             letter-spacing: 1px;
-            text-decoration: underline;
+            padding: 8px;
+            border-radius: 9px;
+            margin-top: 6px;
         }
+        .undo-btn { border: 1px solid var(--yellow); color: var(--yellow); }
+        .done-btn { background: var(--yellow); color: var(--black); }
 
         .phone-caption {
             margin-top: 16px;
@@ -407,7 +451,7 @@
             color: var(--white);
         }
         .features h2 {
-            font-family: 'Zilla Slab', serif;
+            font-family: var(--font-brand);
             font-size: clamp(2rem, 5vw, 3rem);
             text-transform: uppercase;
             text-align: center;
@@ -416,9 +460,9 @@
         }
         .feature-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 2px;
-            max-width: 900px;
+            max-width: 960px;
             margin: 0 auto;
             background: var(--yellow);
             border: 2px solid var(--yellow);
@@ -428,18 +472,41 @@
             padding: 30px 26px;
         }
         .feature-rule { width: 22px; height: 3px; background: var(--yellow); margin-bottom: 14px; }
+        .feature-card.not .feature-rule { background: var(--red); }
         .feature-title {
-            font-family: 'Zilla Slab', serif;
-            font-size: 0.95rem;
+            font-family: var(--font-brand);
+            font-size: 1.15rem;
             text-transform: uppercase;
             color: var(--yellow);
             margin-bottom: 8px;
         }
         .feature-desc {
             font-size: 0.78rem;
-            color: rgba(255,255,255,0.6);
+            color: rgba(255,255,255,0.7);
             line-height: 1.75;
         }
+
+        /* STATUS */
+        .status {
+            background: var(--gum);
+            padding: 70px 40px;
+            text-align: center;
+        }
+        .status h2 {
+            font-family: var(--font-brand);
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 18px;
+        }
+        .status p {
+            max-width: 560px;
+            margin: 0 auto 30px;
+            font-size: 0.82rem;
+            line-height: 1.85;
+        }
+        .status .hero-cta { box-shadow: 0 4px 0 var(--blue-deep); border-color: var(--blue); background: var(--blue); color: var(--yellow); }
+        .status .hero-cta:hover { background: transparent; color: var(--blue); }
 
         /* FOOTER */
         footer {
@@ -456,12 +523,17 @@
         }
         footer a:hover { color: var(--yellow); }
 
+        @media (max-width: 860px) {
+            .feature-grid { grid-template-columns: 1fr 1fr; }
+        }
         @media (max-width: 640px) {
             nav { padding: 14px 20px; }
             .nav-spacer { width: 80px; }
-            .hero { padding: 50px 24px 70px; }
+            .hero { padding: 46px 24px 70px; }
             .preview { padding: 60px 24px; }
             .features { padding: 60px 24px; }
+            .feature-grid { grid-template-columns: 1fr; }
+            .status { padding: 56px 24px; }
             footer { padding: 32px 24px; }
         }
     </style>
@@ -470,15 +542,18 @@
 
 <nav>
     <a href="/" class="nav-back">← ToneDef Apps</a>
-    <div class="nav-logo">CLRD</div>
+    <div class="nav-logo"><img src="/clrd/assets/icon.svg" alt="">CLRD</div>
     <div class="nav-spacer"></div>
 </nav>
 
 <section class="hero">
-    <div class="hero-badge">Android &nbsp;//&nbsp; Coming to the Play Store</div>
+    <img class="hero-icon" src="/clrd/assets/icon.svg" alt="CLRD app icon: a call log with the spam rows swept away">
+    <div class="hero-badge">Android &nbsp;//&nbsp; Coming soon to Google Play</div>
     <h1>Silence<br>the Spam.</h1>
-    <p>One tap clears spam-flagged calls from your history. No blocker, no cloud — just clean.</p>
-    <a href="mailto:support@tonedefapps.com?subject=CLRD%20Android%20Early%20Access&body=I%27d%20like%20early%20access%20to%20CLRD%20for%20Android." class="hero-cta">Request Early Access</a>
+    <p class="hero-tagline">Your call log, wiped clean.</p>
+    <p class="hero-copy">Your phone already flags spam calls, then leaves them sitting in your history. CLRD finds them and clears them in one tap. No blocker, no cloud, no account.</p>
+    <a href="/beta/clrd/" class="hero-cta">Join the Android Beta</a>
+    <p class="hero-note">Now in closed testing on Google Play</p>
 </section>
 
 <div class="checker"></div>
@@ -488,108 +563,79 @@
     <h2>See It in Action</h2>
     <div class="phones">
 
-        <!-- Screen 1: Main spam list -->
+        <!-- Screen 1: Review list -->
         <div class="phone-wrap">
             <div class="phone">
                 <div class="phone-screen">
                     <div class="phone-notch"><div class="phone-notch-pill"></div></div>
-                    <div class="app-bar">
-                        <div class="app-bar-logo">CLRD</div>
-                        <div class="app-bar-dots"><span></span><span></span><span></span></div>
+                    <div class="app-head">
+                        <div class="app-logo">CLRD</div>
+                        <div class="app-tabs"><span>Ghost</span><span>Normal Calls</span></div>
                     </div>
-                    <div class="stats-strip">
-                        <div class="stat">
-                            <div class="stat-val">14</div>
-                            <div class="stat-label">Spam Found</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-val">47</div>
-                            <div class="stat-label">Cleared / Mo</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-val">0:00</div>
-                            <div class="stat-label">Avg Duration</div>
-                        </div>
+                    <div class="stats-row">
+                        <div class="stat"><div class="stat-val">14</div><div class="stat-label">found</div></div>
+                        <div class="stat"><div class="stat-val">212</div><div class="stat-label">all-time</div></div>
+                        <div class="stat"><div class="stat-val">0s</div><div class="stat-label">avg call</div></div>
                     </div>
-                    <div class="spam-list">
-                        <div class="spam-item">
-                            <div class="spam-check">✓</div>
-                            <div class="spam-info">
-                                <div class="spam-name">Spam Risk</div>
-                                <div class="spam-meta">+1 (949) 555-0182 &nbsp;·&nbsp; 0:00</div>
-                            </div>
-                            <div class="spam-badge">Spam</div>
+                    <div class="chips">
+                        <span class="chip">Spam</span><span class="chip">Rejected</span><span class="chip">Screened</span><span class="chip">Missed</span>
+                    </div>
+                    <div class="auto-card">
+                        <div>
+                            <div class="auto-title">Auto-Clean on Launch</div>
+                            <div class="auto-sub">Silently deletes matching calls when app opens</div>
                         </div>
-                        <div class="spam-item">
-                            <div class="spam-check">✓</div>
-                            <div class="spam-info">
-                                <div class="spam-name">Unknown</div>
-                                <div class="spam-meta">+1 (213) 555-0044 &nbsp;·&nbsp; 0:00</div>
-                            </div>
-                            <div class="spam-badge">Spam</div>
+                        <div class="toggle"></div>
+                    </div>
+                    <div class="call-list">
+                        <div class="call-item">
+                            <div class="call-icon"></div>
+                            <div class="call-info"><div class="call-num">+1 (949) 555-0182</div><div class="call-meta">Today, 9:14 AM</div></div>
+                            <div class="call-check">✓</div>
                         </div>
-                        <div class="spam-item">
-                            <div class="spam-check">✓</div>
-                            <div class="spam-info">
-                                <div class="spam-name">Telemarketer</div>
-                                <div class="spam-meta">+1 (818) 555-0391 &nbsp;·&nbsp; 0:00</div>
-                            </div>
-                            <div class="spam-badge">Spam</div>
+                        <div class="call-item">
+                            <div class="call-icon"></div>
+                            <div class="call-info"><div class="call-num">+1 (213) 555-0044</div><div class="call-meta">Today, 8:52 AM</div></div>
+                            <div class="call-check">✓</div>
                         </div>
-                        <div class="spam-item">
-                            <div class="spam-check">✓</div>
-                            <div class="spam-info">
-                                <div class="spam-name">Spam Risk</div>
-                                <div class="spam-meta">+1 (310) 555-0257 &nbsp;·&nbsp; 0:00</div>
-                            </div>
-                            <div class="spam-badge">Spam</div>
+                        <div class="call-item">
+                            <div class="call-icon"></div>
+                            <div class="call-info"><div class="call-num">+1 (818) 555-0391</div><div class="call-meta">Yesterday, 6:30 PM</div></div>
+                            <div class="call-check">✓</div>
                         </div>
-                        <div class="spam-item unchecked">
-                            <div class="spam-check">✓</div>
-                            <div class="spam-info">
-                                <div class="spam-name">Spam Risk</div>
-                                <div class="spam-meta">+1 (714) 555-0119 &nbsp;·&nbsp; 0:00</div>
-                            </div>
-                            <div class="spam-badge">Spam</div>
+                        <div class="call-item kept">
+                            <div class="call-icon"></div>
+                            <div class="call-info"><div class="call-num">+1 (714) 555-0119</div><div class="call-meta">Yesterday, 2:05 PM</div></div>
+                            <div class="call-check">✓</div>
+                        </div>
+                        <div class="call-item">
+                            <div class="call-icon"></div>
+                            <div class="call-info"><div class="call-num">+1 (310) 555-0257</div><div class="call-meta">Yesterday, 11:47 AM</div></div>
+                            <div class="call-check">✓</div>
                         </div>
                     </div>
-                    <div class="bottom-bar">
-                        <div class="clear-btn">Clear 14 Entries</div>
-                        <div class="auto-row">
-                            <span class="auto-label">Auto-clean on launch</span>
-                            <div class="toggle"></div>
-                        </div>
-                    </div>
+                    <div class="nuke-bar"><div class="nuke-btn">NUKE 13</div></div>
                 </div>
             </div>
-            <div class="phone-caption">Spam List</div>
+            <div class="phone-caption">Review the Junk</div>
         </div>
 
-        <!-- Screen 2: Cleared state -->
+        <!-- Screen 2: Cleared -->
         <div class="phone-wrap">
             <div class="phone">
                 <div class="phone-screen">
                     <div class="phone-notch"><div class="phone-notch-pill"></div></div>
-                    <div class="app-bar">
-                        <div class="app-bar-logo">CLRD</div>
-                    </div>
                     <div class="cleared-body">
                         <div class="cleared-circle">✓</div>
-                        <div class="cleared-title">Cleared.</div>
-                        <div class="cleared-sub">14 entries removed</div>
-                        <div class="cleared-big">48</div>
-                        <div class="cleared-big-label">Cleared this month</div>
-                        <div class="view-link">View Normal Calls →</div>
-                    </div>
-                    <div class="bottom-bar">
-                        <div class="auto-row">
-                            <span class="auto-label">Auto-clean on launch</span>
-                            <div class="toggle"></div>
-                        </div>
+                        <div class="cleared-big">13</div>
+                        <div class="cleared-label">entries cleared</div>
+                        <div class="cleared-sub">Your device is cleaner.</div>
+                        <div class="undo-btn">UNDO</div>
+                        <div class="done-btn">DONE</div>
                     </div>
                 </div>
             </div>
-            <div class="phone-caption">After Clear</div>
+            <div class="phone-caption">After the Nuke</div>
         </div>
 
     </div>
@@ -603,12 +649,17 @@
         <div class="feature-card">
             <div class="feature-rule"></div>
             <div class="feature-title">One Tap, Done</div>
-            <div class="feature-desc">Spam pre-selected on launch. Tap clear. Walk away. No menus, no settings maze.</div>
+            <div class="feature-desc">Spam comes pre-selected when you open CLRD. Tap NUKE and it's gone. Changed your mind? Hit UNDO.</div>
         </div>
         <div class="feature-card">
             <div class="feature-rule"></div>
-            <div class="feature-title">All of It</div>
-            <div class="feature-desc">Every filter, every entry — cleared in one tap. Review first, deselect anything you want to keep, then nuke the rest.</div>
+            <div class="feature-title">Review First</div>
+            <div class="feature-desc">Filter by Spam, Rejected, Screened, Missed and more. Deselect anything you want to keep before a single entry goes.</div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-rule"></div>
+            <div class="feature-title">Auto-Clean</div>
+            <div class="feature-desc">Flip it on and CLRD quietly clears matching calls every time you open it. Set it and forget it.</div>
         </div>
         <div class="feature-card">
             <div class="feature-rule"></div>
@@ -617,13 +668,24 @@
         </div>
         <div class="feature-card">
             <div class="feature-rule"></div>
-            <div class="feature-title">Auto-Clean</div>
-            <div class="feature-desc">Toggle it on and CLRD silently clears spam every time you open it. Set and forget.</div>
+            <div class="feature-title">Ghost Mode</div>
+            <div class="feature-desc">Pick the numbers you never want to see again and CLRD erases them on every launch. One-time $4.99 upgrade, no subscription.</div>
+        </div>
+        <div class="feature-card not">
+            <div class="feature-rule"></div>
+            <div class="feature-title">Not a Blocker</div>
+            <div class="feature-desc">CLRD doesn't screen or block calls, and it never touches your texts. It just cleans up your call history.</div>
         </div>
     </div>
 </section>
 
 <div class="checker"></div>
+
+<section class="status">
+    <h2>Get It First.</h2>
+    <p>CLRD is in closed testing on Google Play right now, with a public release coming soon. It's Android only, because iPhones don't let apps touch your call history. Join the beta and we'll send you an invite.</p>
+    <a href="/beta/clrd/" class="hero-cta">Join the Android Beta</a>
+</section>
 
 <footer>
     <a href="/">← Back to ToneDef Apps</a>

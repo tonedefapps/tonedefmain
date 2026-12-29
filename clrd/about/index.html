@@ -5,9 +5,10 @@
     <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/clrd/assets/icon.svg">
     <title>CLRD — About</title>
-    <meta name="description" content="CLRD is a call log and SMS cleanup app for Android. Built by ToneDef Apps.">
-    <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <meta name="description" content="CLRD clears spam-flagged calls from your Android call history in one tap. Built by ToneDef Apps.">
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-YDHJ7S4VDM"></script>
     <script>
@@ -18,8 +19,8 @@
     </script>
     <style>
         :root {
-            --blue: #14307a;
-            --blue-deep: #0b1e52;
+            --blue: #002D72;
+            --blue-deep: #001E4D;
             --yellow: #f8d040;
             --black: #111111;
             --white: #ffffff;
@@ -66,7 +67,7 @@
         }
         .nav-back:hover { color: var(--yellow); }
         .nav-logo {
-            font-family: 'Zilla Slab', serif;
+            font-family: 'Lilita One', sans-serif; font-weight: 400;
             font-size: 1.6rem;
             color: var(--yellow);
         }
@@ -95,7 +96,7 @@
             margin-bottom: 16px;
         }
         .hero h1 {
-            font-family: 'Zilla Slab', serif;
+            font-family: 'Lilita One', sans-serif; font-weight: 400;
             font-size: clamp(2rem, 6vw, 3.5rem);
             text-transform: uppercase;
             color: var(--yellow);
@@ -122,7 +123,7 @@
             display: inline-block;
             background: var(--blue);
             color: var(--yellow);
-            font-family: 'Zilla Slab', serif;
+            font-family: 'Lilita One', sans-serif; font-weight: 400;
             font-size: 0.7rem;
             text-transform: uppercase;
             letter-spacing: 2px;
@@ -131,7 +132,7 @@
         }
 
         h2 {
-            font-family: 'Zilla Slab', serif;
+            font-family: 'Lilita One', sans-serif; font-weight: 400;
             font-size: 1.3rem;
             text-transform: uppercase;
             color: var(--blue);
@@ -179,7 +180,7 @@
         }
         .highlight-box strong {
             color: var(--yellow);
-            font-family: 'Zilla Slab', serif;
+            font-family: 'Lilita One', sans-serif; font-weight: 400;
             font-size: 0.85rem;
             letter-spacing: 0.5px;
         }
@@ -205,7 +206,7 @@
         }
         .feature-rule { width: 20px; height: 3px; background: var(--blue); margin-bottom: 12px; }
         .feature-title {
-            font-family: 'Zilla Slab', serif;
+            font-family: 'Lilita One', sans-serif; font-weight: 400;
             font-size: 0.9rem;
             text-transform: uppercase;
             color: var(--blue);
@@ -243,14 +244,14 @@
 
 <nav>
     <a href="/clrd/" class="nav-back">← CLRD</a>
-    <div class="nav-logo">CLRD</div>
+    <div class="nav-logo"><img src="/clrd/assets/icon.svg" alt="" style="width:30px;height:30px;border-radius:7px;vertical-align:middle;margin-right:8px;">CLRD</div>
     <div class="nav-spacer"></div>
 </nav>
 
 <section class="hero">
     <p class="hero-eyebrow">About</p>
     <h1>What Is CLRD?</h1>
-    <p class="hero-sub">A call log and SMS cleaner for Android. No blocker, no cloud, no nonsense — just clean.</p>
+    <p class="hero-sub">Your call log, wiped clean. A spam call cleaner for Android. No blocker, no cloud, no nonsense.</p>
 </section>
 
 <div class="checker"></div>
@@ -270,7 +271,7 @@
         <div class="section-label">The App</div>
         <h2>What CLRD Does</h2>
         <p>CLRD scans your call log on launch, pre-selects the junk, and lets you nuke it in one tap. You can review before you delete, deselect anything you want to keep, or flip on Auto-Clean and never think about it again.</p>
-        <p>The SMS scanner works the same way — CLRD shows you your message threads, you mark the ones you want gone, and it clears them. You can even send a STOP reply before deleting if you want to opt out of a sender's list.</p>
+        <p>CLRD works on your call history only. It doesn't block or screen calls, and it never touches your texts.</p>
 
         <div class="feature-grid">
             <div class="feature-card">
@@ -295,8 +296,8 @@
             </div>
             <div class="feature-card">
                 <div class="feature-rule"></div>
-                <div class="feature-title">SMS Cleanup</div>
-                <div class="feature-desc">Scan, review, and delete SMS/MMS threads. Send STOP replies before clearing.</div>
+                <div class="feature-title">Undo</div>
+                <div class="feature-desc">Nuked something by mistake? Hit UNDO on the cleared screen and the entries come right back.</div>
             </div>
             <div class="feature-card">
                 <div class="feature-rule"></div>
@@ -311,8 +312,8 @@
     <div class="section">
         <div class="section-label">Platform</div>
         <h2>Android Only (For Now)</h2>
-        <p>CLRD is Android-only. iOS does not give third-party apps access to call history or SMS data — the hooks simply don't exist on Apple's platform. This isn't a compromise, it's just the reality of what Apple allows. CLRD exists because Android lets developers actually build things like this.</p>
-        <p>CLRD is available on the Google Play Store.</p>
+        <p>CLRD is Android-only. iOS does not give third-party apps access to call history. The hooks simply don't exist on Apple's platform. This isn't a compromise, it's just the reality of what Apple allows. CLRD exists because Android lets developers actually build things like this.</p>
+        <p>CLRD is in closed testing on Google Play now, with a public release coming soon. Want in early? <a href="/beta/clrd/" style="color:var(--blue);text-decoration:underline;">Join the Android beta.</a></p>
     </div>
 
     <div class="divider"></div>
@@ -320,7 +321,7 @@
     <div class="section">
         <div class="section-label">Pricing</div>
         <h2>Free to Use. One Optional Upgrade.</h2>
-        <p>CLRD is free. The core call log cleaner, SMS scanner, Auto-Clean, Blocklist, and all filters are included at no cost.</p>
+        <p>CLRD is free. The core call log cleaner, Auto-Clean, Blocklist, and all filters are included at no cost.</p>
         <p>Ghost Mode — which silently removes call log entries from specific numbers on every launch — is a one-time in-app purchase of <strong>$4.99</strong>, processed by Google Play. No subscription, no trial, no bullshit.</p>
     </div>
 
